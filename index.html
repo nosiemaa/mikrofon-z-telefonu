@@ -15,7 +15,7 @@ main{position:relative;isolation:isolate;display:grid;align-content:center;min-h
 canvas{position:absolute;inset:0 0 0 auto;width:58%;height:100%;z-index:-1}
 h1{font-size:clamp(3.9rem,8vw,7.8rem);line-height:.96;letter-spacing:-.07em;margin:0}h1 span{display:block;color:#a5ffd5}
 p{max-width:31rem;font-size:1.16rem;color:#c1c6d6;margin:1.8rem 0}
-.actions{display:flex;flex-wrap:wrap;gap:.7rem}button{font:600 1rem inherit;font-family:inherit;font-weight:650;font-size:1rem;padding:.9rem 1.15rem;border-radius:.75rem;border:1px solid #45505e;color:#edf0fa;background:#18202c}button:first-child{color:#102b23;background:#a5ffd5;border-color:#a5ffd5}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}.actions button,.actions a{text-decoration:none;line-height:1.5;font-family:inherit;font-weight:650;font-size:1rem;padding:.9rem 1.15rem;border-radius:.75rem;border:1px solid #45505e;color:#edf0fa;background:#18202c}button:first-child{color:#102b23;background:#a5ffd5;border-color:#a5ffd5}
 small{display:block;margin-top:.85rem;color:#b9bfd0}
 footer{border:0;border-top:1px solid #ffffff20;color:#b9bfd0;justify-content:space-between;font-size:.9rem}
 @media(max-width:760px){main{padding:1.5rem 0 3rem;min-height:auto}canvas{position:relative;width:100%;height:12rem}h1{font-size:clamp(3.5rem,15vw,5.4rem)}p{margin:1.3rem 0}footer{flex-wrap:wrap}}
@@ -23,7 +23,7 @@ footer{border:0;border-top:1px solid #ffffff20;color:#b9bfd0;justify-content:spa
 <header><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><strong>Mikrofon z telefonu</strong></header>
 <main><canvas aria-hidden="true"></canvas><h1>Mikrofon<span>z telefonu.</span></h1>
 <p>Mów do telefonu. Przesyłaj głos przez Bluetooth do komputera z Windowsem.</p>
-<div class="actions"><button disabled aria-describedby="status">Pobierz na Androida</button><button disabled aria-describedby="status">Pobierz na Windows</button></div><small id="status">Obie wersje będą dostępne po premierze.</small></main>
+<div class="actions"><button disabled aria-describedby="status">Pobierz na Androida</button><a href="Mikrofon-Windows.exe" download>Pobierz na Windows</a></div><small id="status">Odbiornik Windows do testów odsłuchu. APK w przygotowaniu.</small></main>
 <footer><span>Android + Windows</span><span>Połączenie przez Bluetooth</span></footer>
 <script>
 const canvas = document.querySelector("canvas");
@@ -55,3 +55,4 @@ function drawWave() {
 new ResizeObserver(drawWave).observe(canvas);
 </script>
 </html>
+
