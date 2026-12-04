@@ -1,0 +1,49 @@
+name: Mikrofon Wi-Fi QR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mikrofon-qr.zip'
+      - '.github/workflows/mikrofon-wifi.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  aplikacje:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rozpakuj projekt
+        shell: pwsh
+        run: Expand-Archive -LiteralPath mikrofon-qr.zip -DestinationPath mikrofon-build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Zbuduj aplikację na Androida
+        working-directory: mikrofon-build
+        run: gradle :app:assembleDebug
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Zbuduj odbiornik dla Windows x64
+        run: dotnet publish mikrofon-build/receiver/Receiver.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o odbiornik
+      - name: Przygotuj pliki do pobrania
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path gotowe
+          Copy-Item mikrofon-build/app/build/outputs/apk/debug/app-debug.apk gotowe/mikrofon.apk
+          Copy-Item odbiornik/Mikrofon-Windows.exe gotowe/Mikrofon-Windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mikrofon-WiFi
+          path: gotowe/
+          if-no-files-found: error
